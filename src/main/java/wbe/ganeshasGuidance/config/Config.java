@@ -158,6 +158,11 @@ public class Config {
                 return new ReceiveFoodAchievement(key, display, parent, maxProgression, rewards);
             case "RUNE":
                 return new ReceiveRuneAchievement(key, display, parent, maxProgression, rewards);
+            case "UNLOCKTROPHY":
+                rarity = config.getString("Tabs." + tab + ".achievements.base." + key + ".type.rarity");
+                return new UnlockTrophyAchievement(key, display, parent, maxProgression, rewards, rarity);
+            case "CAPTURETROPHY":
+                return new CaptureTrophyAchievement(key, display, parent, maxProgression, rewards);
         }
 
         return null;
